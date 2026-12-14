@@ -1,15 +1,19 @@
 # Makefile
 # Compilação do trabalho de Estrutura de Dados III.
-# Os arquivos .c ficam em src/ e os .h em include/.
+# apps/main.c                 ponto de entrada do programa
+# src/funcionalidades/*.c     uma funcionalidade por arquivo
+# src/auxiliares/*.c          módulos auxiliares (arquivos, índice, grafo...)
+# include/funcionalidades/    cabeçalho das funcionalidades
+# include/auxiliares/         cabeçalhos dos módulos auxiliares
 
 CC     = gcc
-CFLAGS = -std=c99 -Wall -Wextra -Iinclude
+CFLAGS = -std=c99 -Wall -Wextra -Iinclude/funcionalidades -Iinclude/auxiliares
 EXEC   = programaTrab
 
 # A diretiva all contém apenas o comando de compilação e a diretiva run
 # apenas o comando de execução, conforme exigido pela especificação.
 all:
-	$(CC) $(CFLAGS) -o $(EXEC) src/*.c
+	$(CC) $(CFLAGS) -o $(EXEC) apps/main.c src/funcionalidades/*.c src/auxiliares/*.c
 
 run:
 	./$(EXEC)
